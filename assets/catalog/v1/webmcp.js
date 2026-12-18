@@ -9,7 +9,7 @@ export function register(context) {
     const definition = {...tool,inputSchema:{type:'object',properties,required:[key],additionalProperties:false},
       annotations:{readOnlyHint:true},
       async execute(args) {
-        const response = await fetch('/catalog/v1/products.json',{credentials:'omit',cache:'no-cache'})
+        const response = await fetch('/assets/catalog/v1/products.json',{credentials:'omit',cache:'no-cache'})
         if (!response.ok) throw Error('Catalogue unavailable')
         const result = lookup((await response.json()).products,tool.name,args)
         return {content:[{type:'text',text:JSON.stringify(result)}]}
